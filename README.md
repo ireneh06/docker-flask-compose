@@ -1,13 +1,13 @@
 # 🚀 Flask + MySQL Integration with Docker Compose
 
-This project demonstrates a Flask web application that connects to a MySQL 8 database using Docker Compose. It's a great starting point for learning multi-container development workflows.
+This project demonstrates a Flask web application that connects to a MySQL 8.4 database using Docker Compose. It's a great starting point for learning multi-container development workflows.
 
 ---
 
 ## 📦 What's Included?
 
 - A Flask app that queries the MySQL server and returns the server version
-- A MySQL 8 database container
+- A MySQL 8.4 (LTS) database container
 - A Dockerfile for the Flask app
 - A `docker-compose.yml` file orchestrating both services
 
@@ -44,8 +44,8 @@ docker compose version
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/your-username/compose-flask-app.git
-cd compose-flask-app
+git clone https://github.com/mrckurz/docker-workshop-flask-compose.git
+cd docker-workshop-flask-compose
 ```
 
 Or unzip the provided archive and `cd` into it.
@@ -78,12 +78,16 @@ Visit:
 http://localhost:5002
 ```
 
-You should see:
-> MySQL server version: 8.0.36
+You should see something like:
+> MySQL server version: 8.4.x
+
+💡 On the very first start MySQL needs a few seconds to initialise. Until then the page shows `Database connection failed: ...`. Wait a moment and reload.
 
 ---
 
 ## 🧪 Inspect the Environment via CLI
+
+Compose derives container and image names from the project folder. If you cloned the repository as `docker-workshop-flask-compose`, the web container is called `docker-workshop-flask-compose-web-1` and the image `docker-workshop-flask-compose-web`. Check the actual names with `docker compose ps` and `docker images`.
 
 - Check running containers:
   ```bash
@@ -93,12 +97,12 @@ You should see:
 - View container logs:
   ```bash
   docker compose logs
-  docker logs compose-flask-app-web-1
+  docker logs docker-workshop-flask-compose-web-1
   ```
 
 - Access the container shell:
   ```bash
-  docker exec -it compose-flask-app-web-1 sh
+  docker exec -it docker-workshop-flask-compose-web-1 sh
   ```
 
 ---
@@ -108,7 +112,12 @@ You should see:
 docker compose down
 ```
 
-This stops and removes all containers, networks, and volumes.
+This stops and removes the containers and the network. The named volume `db_data` (the MySQL data) is kept.
+
+To remove the volume as well:
+```bash
+docker compose down -v
+```
 
 ---
 
